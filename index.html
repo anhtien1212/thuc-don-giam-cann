@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Đơn Giảm Cân 20kg</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding-bottom: 30px; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 15px; }
+        .bua-sang { background-color: #e8f5e9; border-left: 5px solid #2e7d32; }
+        .bua-trua { background-color: #e3f2fd; border-left: 5px solid #1565c0; }
+        .bua-phu { background-color: #fff3e0; border-left: 5px solid #ef6c00; }
+        .bua-toi { background-color: #ffebee; border-left: 5px solid #c62828; }
+    </style>
+</head>
+<body>
+<div class="container mt-4" style="max-width: 600px;">
+    <h2 class="text-center text-success fw-bold">💪 Nhật Ký Giảm 20kg</h2>
+    <p class="text-center text-muted">Thực đơn lành mạnh tiện lợi trên điện thoại</p>
+    
+    <div class="mb-3">
+        <label class="form-label fw-bold">📅 Chọn Tuần:</label>
+        <select id="selectTuan" class="form-select" onchange="updateNgay()"></select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-bold">📆 Chọn Ngày:</label>
+        <select id="selectNgay" class="form-select" onchange="hienThi()"></select>
+    </div>
+
+    <hr>
+    <div id="ketQua">
+        <div class="card p-3 bua-sang"><h5>🥑 Bữa Sáng</h5><p id="sang"></p></div>
+        <div class="card p-3 bua-trua"><h5>🍛 Bữa Trưa</h5><p id="trua"></p></div>
+        <div class="card p-3 bua-phu"><h5>🕒 Bữa Phụ (15h-16h)</h5><p id="phu"></p></div>
+        <div class="card p-3 bua-toi"><h5>🌙 Bữa Tối</h5><p id="toi"></p></div>
+    </div>
+</div>
+
+<script>
+const data = {
+    "Tuần 1: Khởi động & Thích nghi": {
+        "Thứ 2, 4, 6": {"Sáng": "1 quả trứng luộc + 1 củ khoai lang luộc + 1 quả chuối.", "Trưa": "Ức gà áp chảo (150g) + 1 củ khoai lang luộc + Rau luộc.", "Phụ": "1 hũ yaourt không đường + 1/2 quả táo xanh.", "Tối": "Salad ức gà xé phay trộn táo xanh (Không ăn tinh bột)."},
+        "Thứ 3, 5, 7": {"Sáng": "2 quả trứng ốp la (ít dầu) + 1 lát bánh mì đen.", "Trưa": "Thịt heo nạc luộc (150g) + 1 củ khoai lang + Dưa leo.", "Phụ": "1 hũ yaourt không đường + 1/2 quả táo New Zealand.", "Tối": "2 quả trứng luộc + Cải thìa hoặc bắp cải luộc."},
+        "Chủ Nhật": {"Sáng": "1 quả trứng luộc + 1 quả chuối.", "Trưa": "Ăn xả hơi nhẹ (Phở, bún...) nhưng vừa đủ no, ít mỡ.", "Phụ": "1 hũ yaourt không đường.", "Tối": "Ăn nhẹ nhàng, thanh đạm, cắt tinh bột sau 19h."}
+    },
+    "Tuần 2: Tăng tốc Đốt mỡ": {
+        "Thứ 2, 4, 6": {"Sáng": "Trứng hấp nước (2 quả) + 1 củ khoai lang.", "Trưa": "Cá thu/cá nục hấp (150g) + 1 củ khoai lang + Rau sống.", "Phụ": "1 hũ yaourt không đường + 1/2 quả táo xanh.", "Tối": "Ức gà áp chảo xắt hạt lựu trộn salad xà lách."},
+        "Thứ 3, 5, 7": {"Sáng": "Kem chuối yaourt (Chuối trộn yaourt bỏ ngăn đá từ tối qua).", "Trưa": "Ức gà xào nấm (ít dầu) + 1 chén cơm gạo lứt.", "Phụ": "1 quả chuối chín.", "Tối": "2 quả trứng luộc + 1 đĩa bầu hoặc bí đao luộc."},
+        "Chủ Nhật": {"Sáng": "1 củ khoai lang luộc.", "Trưa": "Tự do chọn món (Hạn chế đồ chiên rán, trà sữa).", "Phụ": "1 hũ yaourt không đường + 1/2 quả táo.", "Tối": "Salad dưa leo cà chua trộn trứng luộc."}
+    }
+};
+
+const sTuan = document.getElementById("selectTuan");
+const sNgay = document.getElementById("selectNgay");
+
+for (let tuan in data) { let op = document.createElement("option"); op.value = tuan; op.innerText = tuan; sTuan.appendChild(op); }
+
+function updateNgay() {
+    sNgay.innerHTML = "";
+    let ngayList = data[sTuan.value];
+    for (let ngay in ngayList) { let op = document.createElement("option"); op.value = ngay; op.innerText = ngay; sNgay.appendChild(op); }
+    hienThi();
+}
+function hienThi() {
+    let bua = data[sTuan.value][sNgay.value];
+    document.getElementById("sang").innerText = bua.Sáng;
+    document.getElementById("trua").innerText = bua.Trưa;
+    document.getElementById("phu").innerText = bua.Phụ;
+    document.getElementById("toi").innerText = bua.Tối;
+}
+updateNgay();
+</script>
+</body>
+</html>
